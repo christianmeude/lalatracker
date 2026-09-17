@@ -11,3 +11,15 @@ local.properties
 build/
 .expo/
 node_modules/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# generated native folders
+/ios
+/android
+
+# Seed data generated from the phone backup — real earnings, never commit
+seed/*.json
