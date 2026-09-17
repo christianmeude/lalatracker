@@ -1,0 +1,13 @@
+# Local-only artifacts — never commit backups or signing material
+backup/*.ab
+backup/*.tar
+backup/*.db*
+backup/files__*
+backup/shared_prefs__*
+*.keystore
+*.jks
+.env
+local.properties
+build/
+.expo/
+node_modules/
