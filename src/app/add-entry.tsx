@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { addEntry } from '@/db/client';
 import { nowStamp } from '@/lib/format';
+import { Fonts, Paper, Radius, Type } from '@/constants/theme';
 
 const TYPES = ['CASH', 'WALLET'] as const;
 
@@ -43,30 +44,24 @@ export default function AddEntryModal() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['left', 'right', 'bottom']}>
-      <ScrollView contentContainerStyle={styles.form}>
+      <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
         <Text style={styles.label}>Net Fare (₱)</Text>
         <TextInput
-          style={styles.input}
+          style={styles.bigInput}
           keyboardType="decimal-pad"
           value={net}
           onChangeText={setNet}
           placeholder="0.00"
+          placeholderTextColor={Paper.textSecondary}
         />
         <Text style={styles.label}>Tip (₱)</Text>
         <TextInput
-          style={styles.input}
+          style={styles.bigInput}
           keyboardType="decimal-pad"
           value={tip}
           onChangeText={setTip}
           placeholder="0.00"
-        />
-        <Text style={styles.label}>Payment value (₱)</Text>
-        <TextInput
-          style={styles.input}
-          keyboardType="decimal-pad"
-          value={payment}
-          onChangeText={setPayment}
-          placeholder="0.00"
+          placeholderTextColor={Paper.textSecondary}
         />
         <Text style={styles.label}>Transaction type</Text>
         <View style={styles.chips}>
@@ -74,7 +69,9 @@ export default function AddEntryModal() {
             <Pressable
               key={t}
               onPress={() => setType(type === t ? null : t)}
-              style={[styles.chip, type === t && styles.chipActive]}>
+              style={[styles.chip, type === t && styles.chipActive]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: type === t }}>
               <Text style={[styles.chipText, type === t && styles.chipTextActive]}>{t}</Text>
             </Pressable>
           ))}
@@ -85,11 +82,24 @@ export default function AddEntryModal() {
             <Pressable
               key={t}
               onPress={() => setTipDest(tipDest === t ? null : t)}
-              style={[styles.chip, tipDest === t && styles.chipActive]}>
-              <Text style={[styles.chipText, tipDest === t && styles.chipTextActive]}>{t}</Text>
+              style={[styles.chip, tipDest === t && styles.chipActive]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: tipDest === t }}>
+              <Text style={[styles.chipText, tipDest === t && styles.chipTextActive]}>
+                {t}
+              </Text>
             </Pressable>
           ))}
         </View>
+        <Text style={styles.label}>Payment value (₱)</Text>
+        <TextInput
+          style={styles.input}
+          keyboardType="decimal-pad"
+          value={payment}
+          onChangeText={setPayment}
+          placeholder="0.00"
+          placeholderTextColor={Paper.textSecondary}
+        />
         <Text style={styles.label}>Deduction (₱)</Text>
         <TextInput
           style={styles.input}
@@ -97,8 +107,9 @@ export default function AddEntryModal() {
           value={deduction}
           onChangeText={setDeduction}
           placeholder="0.00"
+          placeholderTextColor={Paper.textSecondary}
         />
-        <Pressable style={styles.save} onPress={save}>
+        <Pressable style={styles.save} onPress={save} accessibilityRole="button">
           <Text style={styles.saveText}>Save entry</Text>
         </Pressable>
       </ScrollView>
@@ -107,23 +118,55 @@ export default function AddEntryModal() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#fff' },
-  form: { padding: 16, gap: 4, paddingBottom: 32 },
-  label: { fontSize: 13, color: '#666', marginTop: 10 },
-  input: {
+  safe: { flex: 1, backgroundColor: Paper.slip },
+  form: { padding: 16, paddingBottom: 32 },
+  label: { ...Type.meta, color: Paper.textSecondary, marginTop: 16, marginBottom: 4 },
+  bigInput: {
+    fontFamily: Fonts.displayHeavy,
+    fontSize: 32,
+    lineHeight: 38,
+    color: Paper.text,
+    backgroundColor: Paper.background,
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-    marginTop: 4,
+    borderColor: Paper.rule,
+    borderRadius: Radius.input,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    minHeight: 64,
   },
-  chips: { flexDirection: 'row', gap: 8, marginTop: 6 },
-  chip: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#ccc' },
-  chipActive: { backgroundColor: '#111', borderColor: '#111' },
-  chipText: { fontSize: 14 },
-  chipTextActive: { color: '#fff' },
-  save: { backgroundColor: '#111', borderRadius: 10, paddingVertical: 14, marginTop: 20, alignItems: 'center' },
-  saveText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  input: {
+    fontFamily: Fonts.monoMedium,
+    fontSize: 18,
+    lineHeight: 24,
+    color: Paper.text,
+    backgroundColor: Paper.background,
+    borderWidth: 1,
+    borderColor: Paper.rule,
+    borderRadius: Radius.input,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    minHeight: 56,
+  },
+  chips: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  chip: {
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    borderRadius: Radius.pill,
+    borderWidth: 1,
+    borderColor: Paper.rule,
+    backgroundColor: Paper.background,
+  },
+  chipActive: { backgroundColor: Paper.backgroundSelected, borderColor: Paper.backgroundSelected },
+  chipText: { ...Type.chip, color: Paper.text },
+  chipTextActive: { color: Paper.onInk },
+  save: {
+    backgroundColor: Paper.backgroundSelected,
+    borderRadius: Radius.card,
+    minHeight: 60,
+    marginTop: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveText: { color: Paper.onInk, fontSize: 17, fontWeight: '700' },
 });

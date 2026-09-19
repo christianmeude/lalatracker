@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { addWalletMovement, getWalletBalance, listWallet, type WalletRow } from '@/db/client';
 import { nowStamp, peso } from '@/lib/format';
+import { Fonts, Paper, Radius, Type } from '@/constants/theme';
 
 function num(v: string): number {
   const n = Number(v);
@@ -35,9 +36,8 @@ export default function WalletScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-      <View style={styles.balance}>
-        <Text style={styles.balanceLabel}>Wallet balance</Text>
-        <Text style={styles.balanceValue}>{peso(balance)}</Text>
+      <View style={styles.hero}>
+        <Text style={styles.balance}>{peso(balance)}</Text>
       </View>
 
       <View style={styles.addRow}>
@@ -45,14 +45,15 @@ export default function WalletScreen() {
           style={styles.input}
           keyboardType="decimal-pad"
           placeholder="Amount (₱)"
+          placeholderTextColor={Paper.textSecondary}
           value={amount}
           onChangeText={setAmount}
         />
-        <Pressable style={styles.addBtn} onPress={() => add(1)}>
+        <Pressable style={styles.addBtn} onPress={() => add(1)} accessibilityRole="button">
           <Text style={styles.addText}>+ Add</Text>
         </Pressable>
-        <Pressable style={styles.addBtn} onPress={() => add(-1)}>
-          <Text style={styles.addText}>− Out</Text>
+        <Pressable style={styles.outBtn} onPress={() => add(-1)} accessibilityRole="button">
+          <Text style={styles.outText}>− Out</Text>
         </Pressable>
       </View>
 
@@ -75,34 +76,61 @@ export default function WalletScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#fff' },
-  balance: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#e5e5e5' },
-  balanceLabel: { fontSize: 13, color: '#666' },
-  balanceValue: { fontSize: 28, fontWeight: '700' },
+  safe: { flex: 1, backgroundColor: Paper.walletStock },
+  hero: {
+    paddingHorizontal: 16,
+    paddingTop: 20,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: Paper.rule,
+  },
+  balance: { ...Type.hero, color: Paper.text },
   addRow: { flexDirection: 'row', gap: 8, padding: 12 },
   input: {
     flex: 1,
+    minHeight: 56,
+    fontFamily: Fonts.monoMedium,
+    fontSize: 18,
+    color: Paper.text,
+    backgroundColor: Paper.slip,
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    fontSize: 16,
+    borderColor: Paper.rule,
+    borderRadius: Radius.input,
+    paddingHorizontal: 14,
   },
-  addBtn: { backgroundColor: '#111', borderRadius: 8, paddingHorizontal: 14, justifyContent: 'center' },
-  addText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+  addBtn: {
+    minHeight: 56,
+    justifyContent: 'center',
+    backgroundColor: Paper.backgroundSelected,
+    borderRadius: Radius.input,
+    paddingHorizontal: 18,
+  },
+  addText: { color: Paper.onInk, fontSize: 16, fontWeight: '700' },
+  outBtn: {
+    minHeight: 56,
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: Paper.stamp,
+    borderRadius: Radius.input,
+    paddingHorizontal: 18,
+    backgroundColor: Paper.slip,
+  },
+  outText: { color: Paper.stamp, fontSize: 16, fontWeight: '700' },
   list: { padding: 12, gap: 8 },
-  empty: { textAlign: 'center', marginTop: 32, color: '#888' },
+  empty: { textAlign: 'center', marginTop: 32, color: Paper.textSecondary },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     borderWidth: 1,
-    borderColor: '#e5e5e5',
-    borderRadius: 10,
+    borderColor: Paper.rule,
+    backgroundColor: Paper.slip,
+    borderRadius: Radius.card,
     padding: 12,
+    minHeight: 56,
   },
-  rowAmount: { fontSize: 16, fontWeight: '600' },
-  negative: { color: '#c00' },
-  rowDate: { fontSize: 13, color: '#666' },
+  rowAmount: { ...Type.amount, fontSize: 19, color: Paper.text },
+  negative: { color: Paper.stamp },
+  rowDate: { ...Type.meta, color: Paper.textSecondary },
 });

@@ -28,3 +28,26 @@ export function todayPrefix(): string {
 export function isDay(s: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(s);
 }
+
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/** '2025-08-31' → 'Aug 31, 2025'. Passes through anything unexpected. */
+export function dayLabel(isoDay: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDay);
+  if (!m) return isoDay;
+  const month = MONTHS[Number(m[2]) - 1] ?? m[2];
+  return `${month} ${Number(m[3])}, ${m[1]}`;
+}
