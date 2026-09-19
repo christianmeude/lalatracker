@@ -1,3 +1,13 @@
+# Agent/skill scaffolding — reproducible from skills-lock.json, never commit bodies
+.agent/
+.agents/
+.opencode/skills/
+.opencode/commands/
+.opencode/node_modules/
+**/__pycache__/
+**/*.pyc
+**/bin/windows-*/impeccable.exe
+
 # Local-only artifacts — never commit backups or signing material
 backup/*.ab
 backup/*.tar
