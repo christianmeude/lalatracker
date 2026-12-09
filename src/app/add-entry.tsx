@@ -7,7 +7,7 @@ import { addEntry } from '@/db/client';
 import { nowStamp } from '@/lib/format';
 import { Fonts, Paper, Radius, Type } from '@/constants/theme';
 
-const TYPES = ['CASH', 'WALLET'] as const;
+const TYPES = ['CASH', 'GCASH', 'WALLET'] as const;
 
 function num(v: string): number {
   const n = Number(v);

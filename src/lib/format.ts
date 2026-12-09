@@ -51,3 +51,47 @@ export function dayLabel(isoDay: string): string {
   const month = MONTHS[Number(m[2]) - 1] ?? m[2];
   return `${month} ${Number(m[3])}, ${m[1]}`;
 }
+
+export type Granularity = 'day' | 'week' | 'month';
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function toDay(d: Date): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function parseDay(isoDay: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDay);
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+/**
+ * Bucket key for a YYYY-MM-DD day under the given granularity.
+ * Week buckets start Monday (PH default); key is the Monday's day stamp.
+ * Month buckets key as 'YYYY-MM'.
+ */
+export function bucketKey(isoDay: string, granularity: Granularity): string {
+  if (granularity === 'day') return isoDay;
+  if (granularity === 'month') return isoDay.slice(0, 7);
+  const d = parseDay(isoDay);
+  if (!d) return isoDay;
+  const dow = (d.getDay() + 6) % 7; // Mon=0 … Sun=6
+  d.setDate(d.getDate() - dow);
+  return toDay(d);
+}
+
+/** Short carousel-cell label for a bucket key. */
+export function bucketLabel(key: string, granularity: Granularity): string {
+  if (granularity === 'month') {
+    const m = /^(\d{4})-(\d{2})$/.exec(key);
+    if (!m) return key;
+    return `${MONTHS[Number(m[2]) - 1] ?? m[2]} ’${m[1].slice(2)}`;
+  }
+  const d = parseDay(key);
+  if (!d) return key;
+  if (granularity === 'week') return `Wk ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}`;
+}

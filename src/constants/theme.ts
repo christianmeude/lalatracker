@@ -91,3 +91,31 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * Method routing colors — restored from the old version's identity
+ * (each payment method owned a color), adapted to the ledger world:
+ * used as a 4px card edge, carousel dot, and subtotal-row accent —
+ * never as a full card fill. All hues avoid the stamp-red family,
+ * which stays delete-only.
+ */
+export const Method = {
+  CASH: { edge: '#4E7A44', tint: '#EBF0E2' },
+  GCASH: { edge: '#2F6F9E', tint: '#E3EEF6' },
+  WALLET: { edge: '#8A6D3B', tint: '#F3EBD8' },
+  UNKNOWN: { edge: '#6B6257', tint: '#FFFFFF' },
+} as const;
+
+export type MethodKey = keyof typeof Method;
+
+/** Resolve any stored transaction_type to a Method token entry. */
+export function methodOf(t: string | null | undefined): (typeof Method)[MethodKey] {
+  if (t === 'CASH' || t === 'GCASH' || t === 'WALLET') return Method[t];
+  return Method.UNKNOWN;
+}
+
+/** Tip chip: ink pill so the tip reads as money with a different destination. */
+export const TipChip = {
+  background: '#1F1B16',
+  text: '#FAF6EF',
+} as const;
